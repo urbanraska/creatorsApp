@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant tall (@media (min-height: 901px));
+
+/* Design tokens — taken from the Figma variables of the Assignment file */
+@theme {
+  --color-ink: #353241; /* Text/Primary */
+  --color-ink-2: #5f5f69; /* Text/Secondary */
+  --color-ink-3: #6c6c77; /* Text/Tertiary */
+  --color-surface-base: #f1f0ec;
+  --color-line: #e2e0e6; /* Border/Default */
+  --color-line-subtle: #f0eeeb; /* Border/Subtle */
+  --color-action-2: #fafaf8; /* Action/Secondary */
+  --color-btn-dark: #18171d;
+  --color-brand: #592eff;
+  --color-btn-disabled: #e5e5e8;
+  --color-btn-disabled-text: #a6a6ad;
+  --color-danger: #db332e;
+  --color-danger-text: #9c2226;
+  --color-field-error-text: #17171c;
+  --color-chip: #f2f2f5;
+  --color-muted: #73737a;
+  --color-danger-ring: #e5484d; /* upload-error avatar ring */
+  --color-avatar: #d9d9d9;
+  --color-tile: #d0cec9; /* image placeholder in the site preview */
+  --color-tile-dark: #52504f;
+  --color-sidebar: #f4f5f9; /* app sidebar */
+  --color-warn-bg: #fff3e2; /* booked-calls warning box */
+  --color-warn: #b45f06;
+  --color-success: #2f8f4f; /* toast, "starts in" pill text */
+  --color-live: #dc4747; /* live call / join now */
+  --color-live-soft: #fdecec;
+  --color-ok-soft: #e8f6ec;
+  --color-amber-soft: #fff4e0;
+  --color-stat: #f5f5f5; /* stat-card inner block */
+  --color-accent: #7a5bb8; /* stat icon */
+  --color-accent-soft: #ece6f7;
+  --color-hero: #18171d;
+  --color-checker: #e9e8e4; /* transparent-image checkerboard */
+
+  /* Lo-fi wireframe palette (landing / website / bookings placeholders) */
+  --color-wire-canvas: #fafafa;
+  --color-wire-bar: #f5f5f5;
+  --color-wire-logo: #bfbfbf;
+  --color-wire-fill: #d9d9d9;
+  --color-wire-text: #8c8c8c;
+  --color-wire-muted: #737373;
+  --color-wire-heading: #333333;
+  --color-wire-ink: #000100;
+  --color-wire-dark: #1e1e1e;
+  --color-wire-mid: #4d4d4d;
+  --color-wire-border: #b3b3b3;
+
+  --font-geist: "Geist Variable", system-ui, sans-serif;
+  --font-inter: "Inter Variable", system-ui, sans-serif;
+
+  --shadow-card-md: 0 4px 12px 0 #00000014; /* Elevation/MD */
+  --shadow-card-sm: 0 4px 16px 0 #0000000f;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Zoom slider in the photo-crop dialog */
+.range-photo {
+  appearance: none;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-avatar);
+  outline: none;
+}
+.range-photo::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-wire-logo);
+  border: 0;
+  cursor: grab;
+}
+.range-photo::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-wire-logo);
+  border: 0;
+  cursor: grab;
 }
